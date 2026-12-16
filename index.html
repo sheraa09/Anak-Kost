@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffe4ef">
+<title>Hallo Dear! 🎀 Dompet Mungil si Jerapah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Halaman masuk / daftar ===== -->
+<div id="authScreen" class="auth-screen">
+ <div class="auth-card">
+  <img class="auth-giraffe" data-giraffe alt="Si jerapah mungil">
+  <div class="brand">Hallo Dear! 🎀</div>
+  <p class="auth-sub">dompet mungil si jerapah ♡</p>
+  <form id="nameForm" autocomplete="off">
+   <label>Siapa namamu?<input id="nameInput" maxlength="24" placeholder="Tulis nama panggilanmu" required></label>
+   <button class="primary" type="submit">Mulai ♡</button>
+  </form>
+  <p id="authMessage" class="auth-message" role="alert"></p>
+  <p class="auth-note">Tanpa sandi. Catatanmu tersimpan di browser perangkat ini.</p>
+ </div>
+</div>
+
+<!-- ===== Aplikasi ===== -->
+<div id="app" class="hidden">
+<aside class="sidebar">
+ <div class="logo">🎀 Hallo Dear!</div><p class="menu-title">DOMPET MUNGIL KAMU</p>
+ <nav>
+  <a class="active" href="#dashboard" data-view="dashboard"><i>🏠</i> Dashboard</a>
+  <a href="#transactions" data-view="transactions"><i>💸</i> Transactions</a>
+  <a href="#reports" data-view="reports"><i>📊</i> Monthly report</a>
+  <a href="#accounts" data-view="accounts"><i>👛</i> My wallets</a>
+  <a href="#savings" data-view="savings"><i>🐷</i> My savings</a>
+ </nav>
+ <div class="sidebar-bottom"><div class="giraffe"><img data-giraffe alt="Jerapah"></div><p>little steps, big dreams ♡</p></div>
+</aside>
+
+<div class="topbar"><span class="logo">🎀 Hallo Dear!</span></div>
+
+<main class="main-content">
+ <header class="header">
+  <div><p class="eyebrow">PERSONAL FINANCE JOURNAL</p><h1>My Finances <span>♡</span></h1><p>Halo! Yuk rawat keuanganmu pelan-pelan.</p></div>
+  <div class="profile"><span class="profile-name">🌷 <span class="user-name"></span></span><button id="logoutButton" class="logout" type="button" aria-label="Ganti nama">Ganti nama</button></div>
+ </header>
+
+ <section id="dashboard" class="view active">
+  <div class="welcome"><div><span class="pill">YOUR SAFE MONEY SPACE</span><h2>Welcome, <span class="user-name"></span>! 💗</h2><p>Setiap langkah kecil membawamu lebih dekat ke impian.</p></div><div class="welcome-art"><img data-giraffe alt="Jerapah"></div></div>
+  <div class="section-title"><div><h2>Money overview</h2><p>Ringkasan dari transaksi yang kamu masukkan sendiri.</p></div><div class="month-controls"><select id="overviewYear" aria-label="Tahun"></select><select id="overviewMonth" aria-label="Bulan"><option value="all">Semua bulan</option></select></div></div>
+  <div class="summary-container">
+   <article class="summary-card balance"><span>♡ NET FLOW</span><h2 id="totalBalance">Rp0</h2><small>Pemasukan dikurangi pengeluaran</small></article>
+   <article class="summary-card income"><span>🌷 TOTAL INCOME</span><h2 id="totalIncome">Rp0</h2><small>Uang yang masuk</small></article>
+   <article class="summary-card expenses"><span>🎀 TOTAL EXPENSES</span><h2 id="totalExpenses">Rp0</h2><small>Uang yang keluar</small></article>
+   <article class="summary-card savings"><span>🦒 SAVINGS</span><h2 id="totalSavings">Rp0</h2><small>Selisih pemasukan dan pengeluaran</small></article>
+  </div>
+  <div class="panel chart-panel"><div class="panel-heading"><div><h3>Spending by category</h3><p>Dihitung dari keterangan transaksi</p></div></div><div id="categoryChart" class="category-chart"></div></div>
+ </section>
+
+ <section id="transactions" class="view">
+  <div class="section-title"><div><h2>Transactions ♡</h2><p>Pilih keterangan dari daftar yang kamu atur sendiri.</p></div></div>
+  <div class="transaction-container">
+   <div class="panel">
+    <h3 id="formHeading">Add a transaction 🎀</h3>
+    <form id="transactionForm">
+     <label>Keterangan transaksi<select id="transactionName" aria-label="Keterangan transaksi"></select></label>
+     <div class="opt-manage">
+      <button type="button" id="toggleOptions" class="link-button" aria-expanded="false" aria-controls="optionsPanel">⚙ Atur pilihan keterangan</button>
+      <div id="optionsPanel" class="options-panel hidden">
+       <p class="opt-help">Tambah atau hapus pilihan sesuai kebutuhanmu. Menghapus pilihan tidak menghapus transaksi lama.</p>
+       <div class="opt-group">
+        <h4>🎀 Pengeluaran</h4>
+        <div id="chips-expense" class="chips"></div>
+        <div class="opt-add"><input id="newOpt-expense" maxlength="40" placeholder="Contoh: Makan, Bensin..." aria-label="Tambah pilihan pengeluaran"><button type="button" class="add-opt" data-add="expense">Tambah</button></div>
+       </div>
+       <div class="opt-group">
+        <h4>🌷 Pemasukan</h4>
+        <div id="chips-income" class="chips"></div>
+        <div class="opt-add"><input id="newOpt-income" maxlength="40" placeholder="Contoh: Gaji, Ayah..." aria-label="Tambah pilihan pemasukan"><button type="button" class="add-opt" data-add="income">Tambah</button></div>
+       </div>
+      </div>
+     </div>
+     <div class="two-col">
+      <label>Nominal (Rp)<input id="transactionAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="50000" required></label>
+      <label>Tanggal<input id="transactionDate" type="date" required></label>
+     </div>
+     <div class="two-col">
+      <label>Jenis transaksi<select id="transactionType"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></label>
+      <label>Kategori (opsional)<select id="transactionCategory" aria-label="Kategori"></select></label>
+     </div>
+     <div class="opt-manage">
+      <button type="button" id="toggleCats" class="link-button" aria-expanded="false" aria-controls="catsPanel">⚙ Atur pilihan kategori</button>
+      <div id="catsPanel" class="options-panel hidden">
+       <p class="opt-help">Tambah atau hapus kategori sesuai kebutuhanmu. Menghapus pilihan tidak mengubah transaksi lama.</p>
+       <div id="chips-category" class="chips"></div>
+       <div class="opt-add"><input id="newOpt-category" maxlength="40" placeholder="Contoh: Kebutuhan, Hiburan..." aria-label="Tambah pilihan kategori"><button type="button" class="sv-save" id="addCategory">Tambah</button></div>
+      </div>
+     </div>
+     <label>Metode / dompet (opsional)<select id="transactionAccount" aria-label="Metode atau dompet"></select></label>
+     <div class="opt-manage">
+      <button type="button" id="toggleAccs" class="link-button" aria-expanded="false" aria-controls="accsPanel">⚙ Atur pilihan dompet</button>
+      <div id="accsPanel" class="options-panel hidden">
+       <p class="opt-help">Tambah atau hapus metode / dompet sesuai kebutuhanmu, misalnya tunai, rekening, atau e-wallet. Menghapus pilihan tidak mengubah transaksi lama.</p>
+       <div id="chips-account" class="chips"></div>
+       <div class="opt-add"><input id="newOpt-account" maxlength="40" placeholder="Contoh: Cash, BRI, Gopay..." aria-label="Tambah pilihan dompet"><button type="button" class="sv-save" id="addAccount">Tambah</button></div>
+      </div>
+     </div>
+     <button class="primary" type="submit" id="submitButton">＋ Simpan transaksi</button>
+     <button class="secondary hidden" type="button" id="cancelEdit">Batal edit</button>
+    </form>
+   </div>
+   <div class="panel history-panel">
+    <div class="panel-heading"><h3>Transaction history</h3><input id="searchTransactions" class="search" placeholder="Cari transaksi..."></div>
+    <div class="filters"><select id="filterType"><option value="all">Semua jenis</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select><select id="filterYear" aria-label="Filter tahun"></select><select id="filterMonth" aria-label="Filter bulan"></select></div>
+    <div id="transactionList"></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="reports" class="view">
+  <div class="section-title"><div><h2>Monthly report 🌷</h2><p>Selalu menampilkan Januari sampai Desember.</p></div><select id="reportYear" aria-label="Tahun laporan"></select></div>
+  <div class="panel table-wrap"><table><thead><tr><th>Bulan</th><th>Pemasukan</th><th>Pengeluaran</th><th>Selisih</th></tr></thead><tbody id="monthlyTable"></tbody></table></div>
+ </section>
+
+ <section id="accounts" class="view">
+  <div class="section-title"><div><h2>My wallets 👛</h2><p>Ringkasan metode / dompet yang kamu isi sendiri.</p></div></div>
+  <div id="accountCards" class="account-grid"><p class="empty-message">Belum ada catatan dompet ♡</p></div>
+ </section>
+ <section id="savings" class="view">
+  <div class="section-title"><div><h2>My savings 🐷</h2><p>Catat tabungan dalam bentuk uang atau emas.</p></div></div>
+  <div class="summary-container sv-summary">
+   <article class="summary-card balance"><span>💰 TABUNGAN UANG</span><h2 id="svMoney">Rp0</h2><small>Setoran dikurangi pengambilan</small></article>
+   <article class="summary-card sv-gold"><span>🪙 TABUNGAN EMAS</span><h2 id="svGold">0 g</h2><small id="svGoldValue">Isi harga emas hari ini untuk melihat estimasi nilai</small></article>
+   <article class="summary-card savings"><span>🦒 TOTAL NILAI</span><h2 id="svTotal">Rp0</h2><small>Uang + estimasi nilai emas</small></article>
+  </div>
+  <div class="transaction-container sv-container">
+   <div class="panel">
+    <h3>Add savings 🎀</h3>
+    <form id="savingForm">
+     <div class="two-col">
+      <label>Bentuk tabungan<select id="svKind" aria-label="Bentuk tabungan"><option value="money">Uang (Rp)</option><option value="gold">Emas (gram)</option></select></label>
+      <label>Setor / ambil<select id="svDir" aria-label="Setor atau ambil"><option value="in">Setor (menabung)</option><option value="out">Ambil (tarik)</option></select></label>
+     </div>
+     <div class="two-col">
+      <label><span id="svAmountLabel">Jumlah (Rp)</span><input id="svAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="100000" required></label>
+      <label>Tanggal<input id="svDate" type="date" required></label>
+     </div>
+     <label id="svPriceWrap" class="hidden">Harga per gram saat itu (Rp, opsional)<input id="svPrice" type="number" inputmode="numeric" min="0" step="1" placeholder="1500000"></label>
+     <label>Catatan / tujuan (opsional)<input id="svNote" type="text" maxlength="60" placeholder="Contoh: dana darurat, emas batangan..."></label>
+     <button class="primary" type="submit">＋ Simpan tabungan</button>
+    </form>
+    <div class="gold-box">
+     <h4>🪙 Harga emas hari ini</h4>
+     <p>Dipakai untuk menghitung estimasi nilai emasmu. Isi sendiri sesuai harga terbaru, lalu simpan.</p>
+     <div class="opt-add"><input id="svGoldPrice" type="number" inputmode="numeric" min="0" step="1" placeholder="Harga per gram (Rp)" aria-label="Harga emas per gram"><button type="button" class="sv-save" id="svSavePrice">Simpan</button></div>
+    </div>
+   </div>
+   <div class="panel history-panel">
+    <div class="panel-heading"><h3>Savings history</h3></div>
+    <div id="savingList"></div>
+   </div>
+  </div>
+ </section>
+ <footer>Made with ♡ · Hallo Dear! 🎀</footer>
+</main>
+
+<nav class="bottom-nav" aria-label="Menu utama">
+ <a class="active" href="#dashboard" data-view="dashboard"><i>🏠</i><span>Home</span></a>
+ <a href="#transactions" data-view="transactions"><i>💸</i><span>Transaksi</span></a>
+ <a href="#reports" data-view="reports"><i>📊</i><span>Laporan</span></a>
+ <a href="#accounts" data-view="accounts"><i>👛</i><span>Dompet</span></a>
+ <a href="#savings" data-view="savings"><i>🐷</i><span>Tabungan</span></a>
+</nav>
+</div>
+
+<script src="script.js"></script>
+<script src="enhance.js"></script>
+<script src="backup.js"></script>
+</body>
+</html>
